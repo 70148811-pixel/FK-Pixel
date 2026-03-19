@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Sign Up - FK-Pixel</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"/>
+</head>
+<body class="bg-zinc-950 text-zinc-100 font-sans min-h-screen">
+
+  <!-- NAVBAR -->
+  <nav class="bg-zinc-900 border-b border-zinc-800">
+    <div class="max-w-6xl mx-auto px-6 py-4 flex items-center justify-between">
+      <a href="../../index.html" class="flex items-center gap-2">
+        <div class="w-8 h-8 bg-emerald-500 rounded-lg flex items-center justify-center">
+          <i class="fas fa-layer-group text-white text-sm"></i>
+        </div>
+        <span class="text-lg font-bold text-white">FK-Pixel</span>
+      </a>
+      <div class="flex items-center gap-8">
+        <a href="../../index.html" class="text-zinc-400 hover:text-white text-sm transition">Home</a>
+        <a href="about.html" class="text-zinc-400 hover:text-white text-sm transition">About</a>
+        <a href="contact.html" class="text-zinc-400 hover:text-white text-sm transition">Contact</a>
+        <a href="signin.html" class="text-zinc-300 hover:text-white text-sm font-medium transition">Sign In</a>
+        <a href="signup.html" class="bg-emerald-500 text-white text-sm px-4 py-2 rounded-lg">Sign Up</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- FORM -->
+  <div class="flex items-center justify-center py-16 px-4">
+    <div class="w-full max-w-md">
+
+      <!-- HEADER -->
+      <div class="text-center mb-8">
+        <div class="w-12 h-12 bg-emerald-500 rounded-xl flex items-center justify-center mx-auto mb-4">
+          <i class="fas fa-layer-group text-white"></i>
+        </div>
+        <h1 class="text-2xl font-bold text-white">Create your account</h1>
+        <p class="text-zinc-400 text-sm mt-1">Free forever. No credit card required.</p>
+      </div>
+
+      <!-- CARD -->
+      <div class="bg-zinc-900 border border-zinc-800 rounded-xl p-8">
+
+        <!-- SOCIAL BUTTONS -->
+        <div class="grid grid-cols-2 gap-3 mb-6">
+          <button class="flex items-center justify-center gap-2 border border-zinc-700 rounded-lg py-2.5 text-sm text-zinc-300 hover:bg-zinc-800 transition">
+            <i class="fab fa-google text-red-400"></i> Google
+          </button>
+          <button class="flex items-center justify-center gap-2 border border-zinc-700 rounded-lg py-2.5 text-sm text-zinc-300 hover:bg-zinc-800 transition">
+            <i class="fab fa-github text-zinc-300"></i> GitHub
+          </button>
+        </div>
+        <div class="flex items-center gap-3 mb-6">
+          <div class="flex-1 h-px bg-zinc-800"></div>
+          <span class="text-zinc-600 text-xs">or sign up with email</span>
+          <div class="flex-1 h-px bg-zinc-800"></div>
+        </div>
+
+        <div id="su-success" class="hidden mb-4 bg-emerald-900 border border-emerald-600 text-emerald-300 text-sm rounded-lg px-4 py-3">Account created! Welcome to FK-Pixel.</div>
+        <div id="su-error" class="hidden mb-4 bg-red-900 border border-red-600 text-red-300 text-sm rounded-lg px-4 py-3">Please fix the errors below.</div>
+
+        <form id="signup-form" action="https://formspree.io/f/mojkrajz" method="POST" novalidate>
+          <input type="hidden" name="_subject" value="New Sign Up - FK-Pixel"/>
+          <input type="hidden" name="form_type" value="signup"/>
+          <div class="grid grid-cols-2 gap-4 mb-4">
+            <div>
+              <label class="block text-sm font-medium text-zinc-300 mb-1.5">First Name <span class="text-red-400">*</span></label>
+              <input type="text" id="su-firstName" name="firstName" placeholder="Chris"
+                class="w-full border border-zinc-700 rounded-lg px-3 py-2.5 text-sm text-white bg-zinc-950 placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"/>
+              <p id="su-firstName-err" class="hidden text-red-400 text-xs mt-1">Required.</p>
+            </div>
+            <div>
+              <label class="block text-sm font-medium text-zinc-300 mb-1.5">Last Name <span class="text-red-400">*</span></label>
+              <input type="text" id="su-lastName" name="lastName" placeholder="Park"
+                class="w-full border border-zinc-700 rounded-lg px-3 py-2.5 text-sm text-white bg-zinc-950 placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"/>
+              <p id="su-lastName-err" class="hidden text-red-400 text-xs mt-1">Required.</p>
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-zinc-300 mb-1.5">Work Email <span class="text-red-400">*</span></label>
+            <input type="email" id="su-email" name="email" placeholder="chris@company.com"
+              class="w-full border border-zinc-700 rounded-lg px-3 py-2.5 text-sm text-white bg-zinc-950 placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"/>
+            <p id="su-email-err" class="hidden text-red-400 text-xs mt-1">A valid email is required.</p>
+          </div>
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-zinc-300 mb-1.5">Company Name</label>
+            <input type="text" name="company" placeholder="Acme Inc."
+              class="w-full border border-zinc-700 rounded-lg px-3 py-2.5 text-sm text-white bg-zinc-950 placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"/>
+          </div>
+          <div class="mb-4">
+            <label class="block text-sm font-medium text-zinc-300 mb-1.5">Password <span class="text-red-400">*</span></label>
+            <input type="password" id="su-password" name="password" placeholder="Min. 8 characters"
+              class="w-full border border-zinc-700 rounded-lg px-3 py-2.5 text-sm text-white bg-zinc-950 placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"/>
+            <p id="su-password-err" class="hidden text-red-400 text-xs mt-1">Password must be at least 8 characters.</p>
+          </div>
+          <div class="mb-5">
+            <label class="block text-sm font-medium text-zinc-300 mb-1.5">Confirm Password <span class="text-red-400">*</span></label>
+            <input type="password" id="su-confirm" name="confirm" placeholder="Repeat password"
+              class="w-full border border-zinc-700 rounded-lg px-3 py-2.5 text-sm text-white bg-zinc-950 placeholder-zinc-600 focus:outline-none focus:ring-2 focus:ring-emerald-500 focus:border-transparent transition"/>
+            <p id="su-confirm-err" class="hidden text-red-400 text-xs mt-1">Passwords do not match.</p>
+          </div>
+          <div class="flex items-start gap-2 mb-6">
+            <input type="checkbox" id="su-terms" name="terms" class="mt-0.5 accent-emerald-500"/>
+            <label class="text-sm text-zinc-400">I agree to the <a href="#" class="text-emerald-400 hover:underline">Terms of Service</a> and <a href="#" class="text-emerald-400 hover:underline">Privacy Policy</a></label>
+          </div>
+          <p id="su-terms-err" class="hidden text-red-400 text-xs mb-4">You must accept the terms.</p>
+          <button type="submit" class="w-full bg-emerald-500 text-white py-3 rounded-lg text-sm font-semibold hover:bg-emerald-600 transition">
+            Create Account
+          </button>
+        </form>
+
+        <script>
+          const suForm = document.getElementById('signup-form');
+          const suEmailRe = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+
+          function suSetError(inputId, errId, show) {
+            const inp = document.getElementById(inputId);
+            const err = document.getElementById(errId);
+            if (show) { inp.classList.add('border-red-500'); inp.classList.remove('border-zinc-700'); err.classList.remove('hidden'); }
+            else { inp.classList.remove('border-red-500'); inp.classList.add('border-zinc-700'); err.classList.add('hidden'); }
+          }
+
+          suForm.addEventListener('submit', function(e) {
+            e.preventDefault();
+            let valid = true;
+            const fn = document.getElementById('su-firstName').value.trim();
+            const ln = document.getElementById('su-lastName').value.trim();
+            const em = document.getElementById('su-email').value.trim();
+            const pw = document.getElementById('su-password').value;
+            const cf = document.getElementById('su-confirm').value;
+            const terms = document.getElementById('su-terms').checked;
+
+            suSetError('su-firstName','su-firstName-err', !fn); if (!fn) valid = false;
+            suSetError('su-lastName','su-lastName-err', !ln); if (!ln) valid = false;
+            suSetError('su-email','su-email-err', !suEmailRe.test(em)); if (!suEmailRe.test(em)) valid = false;
+            suSetError('su-password','su-password-err', pw.length < 8); if (pw.length < 8) valid = false;
+            suSetError('su-confirm','su-confirm-err', pw !== cf); if (pw !== cf) valid = false;
+
+            const termsErr = document.getElementById('su-terms-err');
+            if (!terms) { termsErr.classList.remove('hidden'); valid = false; } else { termsErr.classList.add('hidden'); }
+
+            if (!valid) { document.getElementById('su-error').classList.remove('hidden'); return; }
+            document.getElementById('su-error').classList.add('hidden');
+            document.getElementById('su-success').classList.remove('hidden');
+            suForm.reset();
+          });
+        </script>
+
+        <p class="text-center text-sm text-zinc-500 mt-5">
+          Already have an account? <a href="signin.html" class="text-emerald-400 font-medium hover:underline">Sign in.</a>
+        </p>
+      </div>
+
+      <!-- TRUST BADGES -->
+      <div class="flex justify-center gap-6 mt-5 text-xs text-zinc-600">
+        <span><i class="fas fa-lock mr-1"></i> SSL Encrypted</span>
+        <span><i class="fas fa-shield-alt mr-1"></i> SOC 2 Certified</span>
+        <span><i class="fas fa-check-circle mr-1"></i> Free to start</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- FOOTER -->
+  <footer class="bg-zinc-900 border-t border-zinc-800 text-zinc-400">
+    <div class="max-w-6xl mx-auto px-6 py-8 flex flex-col md:flex-row items-center justify-between gap-4">
+      <div class="flex items-center gap-2">
+        <div class="w-7 h-7 bg-emerald-500 rounded-lg flex items-center justify-center">
+          <i class="fas fa-layer-group text-white text-xs"></i>
+        </div>
+        <span class="text-white font-bold">FK-Pixel</span>
+      </div>
+      <div class="flex gap-6 text-sm">
+        <a href="../../index.html" class="hover:text-white transition">Home</a>
+        <a href="about.html" class="hover:text-white transition">About</a>
+        <a href="contact.html" class="hover:text-white transition">Contact</a>
+      </div>
+      <p class="text-xs text-zinc-600">2024 FK-Pixel Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+</body>
+</html>
